@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim Vectors Calculator</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim Vectors Calculator</h1>
+  <p>المركبات والمحصلة، الجمع والطرح، الضرب القياسي والاتجاهي، المسقط والسرعة النسبية</p>
+</header>
+<main>
+<section>
+  <h2>1) من المقدار والزاوية إلى المركبتين</h2>
+  <div class="grid">
+    <div><label for="mag">المقدار</label><input id="mag" value="10"></div>
+    <div><label for="ang">الزاوية من المحور x (درجة)</label><input id="ang" value="30"></div>
+  </div>
+  <p class="hint">مثال: قوة 10 نيوتن بزاوية 30°. الزاوية تُقاس عكس عقارب الساعة من المحور الأفقي.</p>
+  <p style="margin-top:12px"><button onclick="runComp()">احسب</button></p>
+  <div id="cout"></div>
+</section>
+<section>
+  <h2>2) جمع متجهين والمحصلة</h2>
+  <div class="grid">
+    <div><label for="ax">A: x</label><input id="ax" value="3"></div>
+    <div><label for="ay">A: y</label><input id="ay" value="4"></div>
+    <div><label for="bx">B: x</label><input id="bx" value="6"></div>
+    <div><label for="by">B: y</label><input id="by" value="8"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runAdd()">احسب</button></p>
+  <div id="aout"></div>
+</section>
+<section>
+  <h2>3) الضرب القياسي والاتجاهي والزاوية بين متجهين</h2>
+  <div class="grid">
+    <div><label for="p1">A: x</label><input id="p1" value="1"></div>
+    <div><label for="p2">A: y</label><input id="p2" value="2"></div>
+    <div><label for="p3">A: z</label><input id="p3" value="3"></div>
+    <div><label for="q1">B: x</label><input id="q1" value="4"></div>
+    <div><label for="q2">B: y</label><input id="q2" value="5"></div>
+    <div><label for="q3">B: z</label><input id="q3" value="6"></div>
+  </div>
+  <p class="hint">الضرب الاتجاهي يحتاج ثلاثة أبعاد. الضرب القياسي يساوي صفرًا عند التعامد.</p>
+  <p style="margin-top:12px"><button onclick="runProducts()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+<section>
+  <h2>4) المسقط والسرعة النسبية</h2>
+  <div class="grid">
+    <div><label for="vx">متجه: x</label><input id="vx" value="3"></div>
+    <div><label for="vy">متجه: y</label><input id="vy" value="4"></div>
+    <div><label for="dx">الاتجاه عليه: x</label><input id="dx" value="1"></div>
+    <div><label for="dy">الاتجاه عليه: y</label><input id="dy" value="0"></div>
+    <div><label for="ux">سرعة الجسم: x</label><input id="ux" value="5"></div>
+    <div><label for="uy">سرعة الجسم: y</label><input id="uy" value="0"></div>
+    <div><label for="wx">سرعة المرجع: x</label><input id="wx" value="3"></div>
+    <div><label for="wy">سرعة المرجع: y</label><input id="wy" value="0"></div>
+  </div>
+  <p class="hint">مثال: قارب 5 م/ث شرقًا في تيار 3 م/ث شرقًا، فسرعته بالنسبة للتيار 2 م/ث.</p>
+  <p style="margin-top:12px"><button onclick="runProj()">احسب</button></p>
+  <div id="jout"></div>
+</section>
+<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function n(v){return Number(v).toPrecision(4)}
+function vec2(x,y){return [Number(x),Number(y)]}
+function runComp(){
+  var box=$('cout');
+  try{
+    var c=VecCore.components(Number($('mag').value),Number($('ang').value));
+    box.innerHTML='<table>'
+      +'<tr><th>المركبة الأفقية x</th><td class="num">'+n(c.x)+'</td></tr>'
+      +'<tr><th>المركبة الرأسية y</th><td class="num">'+n(c.y)+'</td></tr>'
+      +'<tr><th>المقدار للتحقق</th><td class="num">'+n(VecCore.magnitude([c.x,c.y]))+'</td></tr>'
+      +'</table><p class="hint">x = M cos θ و y = M sin θ.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runAdd(){
+  var box=$('aout');
+  try{
+    var A=vec2($('ax').value,$('ay').value),B=vec2($('bx').value,$('by').value);
+    var sum=VecCore.add([A,B]),diff=VecCore.subtract(A,B);
+    box.innerHTML='<table>'
+      +'<tr><th>المحصلة</th><td class="num">('+n(sum[0])+', '+n(sum[1])+')</td></tr>'
+      +'<tr><th>مقدار المحصلة</th><td class="num">'+n(VecCore.magnitude(sum))+'</td></tr>'
+      +'<tr><th>اتجاه المحصلة</th><td class="num">'+n(VecCore.direction2(sum))+'°</td></tr>'
+      +'<tr><th>A − B</th><td class="num">('+n(diff[0])+', '+n(diff[1])+')</td></tr>'
+      +'<tr><th>الزاوية بين A و B</th><td class="num">'+n(VecCore.angleBetween(A,B))+'°</td></tr>'
+      +'</table><p class="hint">المحصلة = مجموع المركبات. مقدارها واتجاهها يعطيان متجهًا واحدًا يكافئ المتجهين.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runProducts(){
+  var box=$('pout');
+  try{
+    var A=[Number($('p1').value),Number($('p2').value),Number($('p3').value)];
+    var B=[Number($('q1').value),Number($('q2').value),Number($('q3').value)];
+    var d=VecCore.dot(A,B),c=VecCore.cross(A,B);
+    box.innerHTML='<table>'
+      +'<tr><th>الضرب القياسي A·B</th><td class="num">'+n(d)+'</td></tr>'
+      +'<tr><th>الضرب الاتجاهي A×B</th><td class="num">('+n(c[0])+', '+n(c[1])+', '+n(c[2])+')</td></tr>'
+      +'<tr><th>مقدار A×B</th><td class="num">'+n(VecCore.magnitude(c))+'</td></tr>'
+      +'<tr><th>الزاوية بينهما</th><td class="num">'+n(VecCore.angleBetween(A,B))+'°</td></tr>'
+      +'<tr><th>مقدار A</th><td class="num">'+n(VecCore.magnitude(A))+'</td></tr>'
+      +'<tr><th>مقدار B</th><td class="num">'+n(VecCore.magnitude(B))+'</td></tr>'
+      +'</table><p class="hint">A·B = |A||B| cos θ و |A×B| = |A||B| sin θ. الضرب الاتجاهي عمودي على المتجهين.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runProj(){
+  var box=$('jout');
+  try{
+    var v=vec2($('vx').value,$('vy').value),dir=vec2($('dx').value,$('dy').value);
+    var p=VecCore.projection(v,dir);
+    var perp=VecCore.subtract(v,p);
+    var rel=VecCore.relativeVelocity(vec2($('ux').value,$('uy').value),vec2($('wx').value,$('wy').value));
+    box.innerHTML='<table>'
+      +'<tr><th>المسقط</th><td class="num">('+n(p[0])+', '+n(p[1])+')</td></tr>'
+      +'<tr><th>طول المسقط</th><td class="num">'+n(VecCore.magnitude(p))+'</td></tr>'
+      +'<tr><th>المركبة العمودية</th><td class="num">('+n(perp[0])+', '+n(perp[1])+')</td></tr>'
+      +'<tr><th>السرعة النسبية</th><td class="num">('+n(rel[0])+', '+n(rel[1])+')</td></tr>'
+      +'<tr><th>مقدار السرعة النسبية</th><td class="num">'+n(VecCore.magnitude(rel))+'</td></tr>'
+      +'</table><p class="hint">المسقط + المركبة العمودية = المتجه الأصلي. السرعة النسبية = سرعة الجسم − سرعة المرجع.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+runComp();runAdd();runProducts();runProj();
+</script>
+</html>
